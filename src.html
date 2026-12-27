@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>下一個十年</title>
+<script>/* 在 LINE 內建瀏覽器打開時，改用手機本身的瀏覽器 */
+(function(){var u=new URL(location.href),k='openExternalBrowser';if(/\bLine\//i.test(navigator.userAgent)){if(!u.searchParams.has(k)){u.searchParams.set(k,'1');location.replace(u.href)}}else if(u.searchParams.has(k)){u.searchParams.delete(k);try{history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}}})()</script>
 <meta name="claude:search" content="老戲院風格的互動小遊戲：你是導演也是主角，選卡司、劇情、結局、預算、片長、片型和想看的預告片，大銀幕上的畫面會跟著改變，最後得到一張自己的電影海報，再決定要不要傳給保險顧問。也包含業務員摘要頁。">
 <meta name="robots" content="noindex">
 <meta name="description" content="你是主角，也是導演。選卡司、改劇情、寫結局，帶走一張你的電影海報。">
@@ -80,7 +82,7 @@ dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;margin:0}dt
 <body>
 <header id="top" hidden><button class="ic" id="back" aria-label="上一幕"></button><div id="bar" role="progressbar" aria-label="進度" aria-valuemin="0" aria-valuemax="7"></div><button class="ic" id="snd" aria-pressed="false" aria-label="音效"></button></header>
 <main id="app"></main>
-<footer><span>v0.3.0</span><button class="txt" id="mot">關閉動畫</button><span>內容僅供整理想法，不是投資或保險建議</span></footer>
+<footer><span>v0.3.1</span><button class="txt" id="mot">關閉動畫</button><span>內容僅供整理想法，不是投資或保險建議</span></footer>
 <script>
 {
 const IC=/*ICONS*/{};
@@ -179,13 +181,14 @@ const TALK={愛:'他先想到的是別人。從「家人的日常怎麼維持」
 function asks(s){const o=[],k=risky(s);if(s.risk===0&&k.length)o.push(`你希望帳面一點都不能少，又想了解${names(k,PRO)}。這兩件事哪個比較重要？`);if(s.time===0)o.push('這筆錢 1 年內會用在哪裡？要先留多少現金才安心？');o.push(['你最擔心的是醫療費用，還是不能工作的那段時間？','如果收入停三個月，家裡哪一筆支出最不能停？','如果少了你的收入，家人需要多久才能調整過來？','你理想的退休生活，一個月大概需要多少錢？','這筆錢最長可以放幾年不動？','上一次臨時要用一筆錢，是什麼情況？'][s.twi[0]],`片尾你選了「${END[s.end[0]][0]}」，那個畫面大概是幾年後？`,'手上現有的保單，上次整理是什麼時候？');return o.slice(0,3)}
 const report=(s,demo)=>{const m=motive(s),hard=s.pro.includes(3)&&(s.risk===0||s.time===0);return `<div class="two in"><div class="stack"><div class="paper stack"><h2>${demo?'範例客人':'客人'}的電影《${FILM[s.end[0]]}》</h2><dl><dt>主演</dt><dd>${names(s.who,WHO)}</dd><dt>想改寫</dt><dd>${num(s.twi,TWI)}</dd><dt>想要結局</dt><dd>${num(s.end,END)}</dd><dt>金額</dt><dd>${AMT[s.amt]}</dd><dt>多久會用到</dt><dd>${TIME[s.time][0]}</dd><dt>帳面變少</dt><dd>${RISK[s.risk][0]}</dd></dl></div><div class="paper stack"><h2>想先了解</h2><ol class="think">${s.pro.map(i=>`<li>${PRO[i][0]}${tag(i)}</li>`).join('')}</ol></div></div><div class="stack">${hard?'<p class="flag">先確認適合度：客人不能接受虧損，或 1 年內會用到這筆錢，卻想了解投資型保單。</p>':''}<div class="paper stack"><h2>可能的動機：${m}</h2><p>${TALK[m]}</p></div><div class="paper stack"><h2>面談可以問</h2><ol class="think">${asks(s).map(q=>`<li>${q}</li>`).join('')}</ol><p class="small">動機是用遊戲選項推算的，只供聊天參考，不能代替公司正式的需求分析與適合度評估。</p></div></div></div>`};
 const DEMO={who:[0,1],twi:[2,0,4],end:[0,2],amt:4,time:2,risk:1,pro:[1,3,0]};
-function agent(){$('#top').hidden=true;$('#app').innerHTML=`<div class="stack in" style="padding-top:12px"><div><h1 tabindex="-1">貼上客人的 LINE 訊息</h1><p class="lead">整段貼上，會自動找出結果代碼。內容只在這個畫面處理，不會上傳。</p></div><div class="paper stack"><textarea id="paste" aria-label="客人的訊息或結果代碼" placeholder="結果代碼：XXXX-XXXX-XXXX-XXXX"></textarea><div class="row"><button class="btn" id="read">看客人摘要</button><button class="btn line" id="demo">看範例</button></div><p id="err" role="status"></p></div><div id="rep"></div><div class="row"><button class="btn line" id="leave">回客人頁</button><a class="txt" href="https://portaly.cc/rcj811/support" target="_blank" rel="noopener">贊助這個網站</a></div></div>`;scrollTo(0,0);$('h1').focus({preventScroll:true})}
+function agent(){$('#top').hidden=true;$('#app').innerHTML=`<div class="stack in" style="padding-top:12px"><div><h1 tabindex="-1">貼上客人的 LINE 訊息</h1><p class="lead">整段貼上，會自動找出結果代碼。內容只在這個畫面處理，不會上傳。</p></div><div class="paper stack"><textarea id="paste" aria-label="客人的訊息或結果代碼" placeholder="結果代碼：XXXX-XXXX-XXXX-XXXX"></textarea><div class="row"><button class="btn" id="read">看客人摘要</button><button class="btn line" id="demo">看範例</button></div><p id="err" role="status"></p></div><div id="rep"></div><div class="paper stack"><h2>傳給客人的連結</h2><p class="small">客人從 LINE 點開時，會直接用手機的瀏覽器打開。</p><pre class="msg" id="glink">${location.origin+location.pathname}?openExternalBrowser=1</pre><div><button class="btn line" id="gcopy">${ic('copy')}複製客人連結</button></div><p class="small" id="gok" role="status"></p></div><div class="row"><button class="btn line" id="leave">回客人頁</button><a class="txt" href="https://portaly.cc/rcj811/support" target="_blank" rel="noopener">贊助這個網站</a></div></div>`;scrollTo(0,0);$('h1').focus({preventScroll:true})}
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t||busy)return;const k=t.dataset.k,i=+t.dataset.i;
  if(k==='time'||k==='risk'){S[k]=i;save();$$(`[data-k=${k}]`).forEach(b=>b.setAttribute('aria-pressed',b===t));t.parentElement.classList.add('chosen');draw((k==='time'?TIME:RISK)[i][2]);beep();busy=true;setTimeout(()=>{busy=false;go(1)},1300);return}
  if(k){const a=S[k],L=F[S.step][1],j=a.indexOf(i);if(j>=0)a.splice(j,1);else if(k==='who'&&(i===5||a.includes(5)))S.who=[i];else{if(a.length>2)a.pop();a.push(i)}const z=S[k];draw(j>=0?(z.length?L[z.at(-1)][1]:'再挑挑看，不急。'):L[i][1]);sync();save();beep();return}
  switch(t.id){case'begin':S=fresh();go(1);break;case'resume':S=saved;render();break;case'next':go(1);break;case'back':go(-1);break;case'again':restart();break;
  case'line':if(t.getAttribute('aria-disabled')==='true'){e.preventDefault();$('#copied').textContent='請先勾選同意。'}break;
  case'copy':{const say=m=>$('#copied').textContent=m,sel=()=>{getSelection().selectAllChildren($('#msg'));say('文字已選取，請長按複製。')};try{navigator.clipboard.writeText($('#msg').textContent).then(()=>say('已複製，到 LINE 貼給顧問就可以了。'),sel)}catch(x){sel()}break}
+ case'gcopy':{const say=m=>$('#gok').textContent=m,sel=()=>{getSelection().selectAllChildren($('#glink'));say('連結已選取，請長按複製。')};try{navigator.clipboard.writeText($('#glink').textContent).then(()=>say('已複製，貼到 LINE 就可以傳給客人。'),sel)}catch(x){sel()}break}
  case'snd':sound=!sound;snd();beep();break;case'mot':still=!still;document.body.classList.toggle('still',still);t.textContent=still?'開啟動畫':'關閉動畫';break;
  case'leave':history.replaceState(null,'',location.pathname);render();break;case'demo':$('#err').textContent='下面是範例資料，不是真的客人。';$('#rep').innerHTML=report(DEMO,true);break;
  case'read':{const s=decode($('#paste').value);$('#err').textContent=s?'':'找不到正確的結果代碼，請確認整段訊息都有貼上。';$('#rep').innerHTML=s?report(s):'';if(s)$('#rep').scrollIntoView({behavior:calm()?'auto':'smooth'})}}});
