@@ -10,7 +10,7 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="你是主角，也是導演。選卡司、改劇情、寫結局，帶走一張你的電影海報。">
 <meta property="og:title" content="下一個十年，你想怎麼演？"><meta property="og:description" content="約 2 分鐘的互動小遊戲，做一張屬於你的電影海報。"><meta property="og:type" content="website"><meta property="og:image" content="__SITE__/img/share.jpg">
-<link rel="icon" href="img/icon.png"><link rel="preload" as="image" href="img/en0.webp">
+<link rel="icon" href="img/icon.png"><link rel="preload" as="image" href="img/en0.webp?v=0.4.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap">
 <style>
@@ -82,7 +82,7 @@ dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;margin:0}dt
 <body>
 <header id="top" hidden><button class="ic" id="back" aria-label="上一幕"></button><div id="bar" role="progressbar" aria-label="進度" aria-valuemin="0" aria-valuemax="7"></div><button class="ic" id="snd" aria-pressed="false" aria-label="音效"></button></header>
 <main id="app"></main>
-<footer><span>v0.3.1</span><button class="txt" id="mot">關閉動畫</button><span>內容僅供整理想法，不是投資或保險建議</span></footer>
+<footer><span>v0.4.0</span><button class="txt" id="mot">關閉動畫</button><span>內容僅供整理想法，不是投資或保險建議</span></footer>
 <script>
 {
 const IC=/*ICONS*/{};
@@ -107,22 +107,23 @@ const encode=s=>{const m=s.who.reduce((x,i)=>x|1<<i,0),t=a=>[0,1,2].map(i=>a[i]?
 function decode(t){for(const m of t.toUpperCase().matchAll(/[2-9A-HJ-NP-Z]{4}(?:[-－ ]?[2-9A-HJ-NP-Z]{4}){3}/g)){const v=[...m[0].replace(/[^0-9A-Z]/g,'')].map(c=>AB.indexOf(c)),c=chk(v.slice(0,14));if(v[0]!==20||v[14]!==c[0]||v[15]!==c[1])continue;const b=v[3]<<5|v[4],g=i=>v.slice(i,i+3).filter(x=>x<6),s={amt:v[1],risk:Math.floor(v[2]/5),time:v[2]%5,who:[0,1,2,3,4,5].filter(i=>b>>i&1),twi:g(5),end:g(8),pro:g(11)};if(s.amt<8&&s.risk<5&&s.who.length&&s.twi.length&&s.end.length&&s.pro.length)return s}return null}
 function motive(s){const p={};const add=(a,L,w)=>a.forEach((x,i)=>p[L[x][2]]=(p[L[x][2]]||0)+w[i]);add(s.who,WHO,[1,1,1]);add(s.twi,TWI,[3,2,1]);add(s.end,END,[3.5,2,1]);return Object.entries(p).sort((a,b)=>b[1]-a[1])[0][0]}
 
-/* 大銀幕：人物與場景皆為自行算圖（素材 CC0） */
-const IMG=['base','tw0','tw1','tw2','tw3','tw4','tw5','en0','en1','en2','en3','en4','en5','me','wife','kid','dad','mom','pal','dog'];
-const bg=n=>`<image href="img/${n}.webp" width="320" height="180" preserveAspectRatio="xMidYMid slice"/>`;
-const TONE={base:'brightness(.86)',tw0:'brightness(.74) saturate(.8) hue-rotate(-6deg)',tw1:'brightness(.92) saturate(.82)',tw2:'brightness(.66) saturate(.9)',tw3:'brightness(1) sepia(.18)',tw4:'brightness(.88)',tw5:'brightness(.64) saturate(.85)',en0:'brightness(.96) sepia(.12)',en1:'brightness(1.08)',en2:'brightness(.86) sepia(.1)',en3:'brightness(1.1)',en4:'brightness(1.04) sepia(.14)',en5:'brightness(.92) sepia(.12)'};
-/* Q 版公仔：圖高 1.4 單位，腳底在圖的 89.3%；y 為腳底位置 */
-const who=(n,x,y,h=138)=>`<ellipse cx="${x}" cy="${y-1}" rx="${n==='dog'?20:18}" ry="3.6" fill="#000" opacity=".32"/><image href="img/${n}.webp" x="${x-h/2}" y="${y-h*.893}" width="${h}" height="${h}"/>`;
-function cast(s,scene){const w=s.who,R=[],Lf=[],B=[],A=[];if(w.includes(0))R.push('wife');if(w.includes(2)){R.push('mom');Lf.push('dad')}if(w.includes(4))(R.length>Lf.length?Lf:R).push('pal');
- const gone=scene==='tw2',x0=104;R.forEach((n,i)=>(n==='wife'?A:B).push([n,x0+53+i*44-(gone?20:0),n==='wife'?169:164]));Lf.forEach((n,i)=>B.push([n,x0-52-i*42+(w.includes(1)?-20:0),163]));
- if(!gone)A.push(['me',x0,170]);if(w.includes(1))A.push(['kid',gone?x0-2:x0-42,175]);if(w.includes(3))A.push(['dog',x0+(R.length?53+(R.length-1)*44+44:48),176]);
- return `<g style="filter:${TONE[scene]||'none'}">${[...B,...A].map(a=>who(...a)).join('')}</g>`}
+/* 大銀幕：每個選項一張專屬場景，主角已經在畫面裡演戲；家人依選擇加入，並配合情境換表情 */
+const FAM=['wife','kid','dad','mom','pal','dog'],IMG=['base',...[0,1,2,3,4,5].flatMap(i=>['tw'+i,'en'+i,'p'+i]),...[0,1,2,3,4].flatMap(i=>['t'+i,'r'+i]),...[0,1,2,3,4,5,6,7].map(i=>'a'+i),...FAM,...FAM.map(n=>n+'_w')];
+const bg=n=>`<image href="img/${n}.webp?v=0.4.0" width="320" height="180" preserveAspectRatio="xMidYMid slice"/>`;
+const TONE={base:'brightness(.86)',tw0:'brightness(.72) saturate(.8) hue-rotate(-6deg)',tw1:'brightness(.88) saturate(.8)',tw2:'brightness(.66) saturate(.9)',tw3:'brightness(.96) sepia(.18)',tw4:'brightness(.86)',tw5:'brightness(.62) saturate(.85)',en0:'brightness(.94) sepia(.14)',en1:'brightness(1.06)',en2:'brightness(.84) sepia(.1)',en3:'brightness(1.08)',en4:'brightness(1.02) sepia(.14)',en5:'brightness(.9) sepia(.12)',t4:'brightness(.98) sepia(.08)',r0:'brightness(.92) sepia(.14)',p1:'brightness(.74) sepia(.08)',p5:'brightness(.92)'};
+const ALONE=['r3','r4','t3'],feet=(n,x,y,h)=>`<ellipse cx="${x}" cy="${y-1}" rx="${h*.13}" ry="${h*.026}" fill="#000" opacity=".3"/><image href="img/${n}.webp?v=0.4.0" x="${x-h/2}" y="${y-h*.893}" width="${h}" height="${h}"/>`;
+/* 家人從主角旁邊往左站，前後錯開；大人在後、小孩和狗在前 */
+function cast(s,scene){if(ALONE.includes(scene))return '';const w=s.who,sad=scene.startsWith('tw'),m=n=>sad?n+'_w':n,back=[],front=[];if(w.includes(0))back.push('wife');if(w.includes(2))back.push('mom','dad');if(w.includes(4))back.push('pal');if(w.includes(1)&&scene!=='en2')front.push('kid');if(w.includes(3))front.push('dog');
+ const x0={tw0:122,tw2:158,tw3:146,tw4:112,tw5:140,en0:136,en2:146,en3:118,en4:140,p1:130,p2:128,p4:134}[scene]||(scene[0]==='a'?122:141),g=back.length>2?38:42;
+ const B=back.map((n,i)=>feet(m(n),x0-i*g,163,111)).join(''),A=front.map((n,i)=>feet(m(n),back.length?x0-(i+.5)*g-(i?g*.5:0):x0-i*46,174,n==='dog'?106:110)).join('');
+ return `<g style="filter:${TONE[scene]||(scene[0]==='a'?'brightness(.9) sepia(.12)':'none')}">${B}${A}</g>`}
 const svg=g=>`<svg viewBox="0 0 320 180" aria-hidden="true"><g class="new">${g}</g></svg>`;
 const scene=s=>s.end.length?'en'+s.end[0]:'base',full=(n,s)=>bg(n)+cast(s,n);
-const reel=n=>{const r=22+n*6;return `${bg('base')}<rect width="320" height="180" fill="#1A0A12" opacity=".72"/><circle cx="160" cy="84" r="${r+4}" fill="#14060A"/>${Array.from({length:n+2},(_,k)=>`<circle cx="160" cy="84" r="${r-k*5>16?r-k*5:16}" fill="none" stroke="${k%2?'#F2B134':'#8A5527'}" stroke-width="2.5"/>`).join('')}<circle cx="160" cy="84" r="17" fill="#CFD8DA"/>${[0,72,144,216,288].map(a=>`<circle cx="160" cy="74" r="3.5" fill="#2A1420" transform="rotate(${a} 160 84)"/>`).join('')}<text x="160" y="170" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="20" fill="#FFF1CF">${AMT[n]}</text>`};
-const grade=k=>['<rect width="320" height="180" fill="#FFD98A" opacity=".18"/>','<g fill="#F2B134"><circle cx="40" cy="30" r="5"/><circle cx="90" cy="18" r="4"/><circle cx="150" cy="34" r="5"/><circle cx="290" cy="20" r="4"/></g>','<path d="M0 172q80-16 160 0t160 0" stroke="#F7E3BE" stroke-width="5" stroke-dasharray="16 10" fill="none"/>','<rect width="320" height="180" fill="#C2492E" opacity=".28"/><path d="M286 0l-22 34h14l-16 30" stroke="#FFF1CF" stroke-width="5" fill="none"/>','<rect width="320" height="180" fill="#0B1238" opacity=".62"/>'+[[20,24],[70,48],[120,16],[190,30],[250,14],[300,52]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="2.4" fill="#fff"/>`).join('')+'<circle cx="282" cy="40" r="17" fill="#E98A6B"/><ellipse cx="282" cy="40" rx="29" ry="6" fill="none" stroke="#F7E3BE" stroke-width="3" transform="rotate(-18 282 40)"/>'][k]||'';
-function shot(){const n=S.step;if(n===2&&S.twi.length)return full('tw'+S.twi.at(-1),S);if(n===3&&S.end.length)return full('en'+S.end.at(-1),S);if(n===4)return reel(S.amt);return full(scene(S),S)+(n>=6?grade(S.risk):'')}
-addEventListener('load',()=>IMG.forEach(n=>{new Image().src=`img/${n}.webp`}));
+/* 目前要播哪一張：第 1 關卡司、2 劇情、3 結局、4 預算、5 檔期、6 片型、7 預告片 */
+function frame(){const n=S.step,L=a=>a[a.length-1];return n===1?'base':n===2?(S.twi.length?'tw'+L(S.twi):'tw1'):n===3?(S.end.length?'en'+L(S.end):'en5'):n===4?'a'+S.amt:n===5?(S.time>=0?'t'+S.time:'t4'):n===6?(S.risk>=0?'r'+S.risk:'r2'):S.pro.length?'p'+L(S.pro):'p5'}
+const shot=()=>full(frame(),S)+(S.step===4?`<rect x="8" y="10" width="132" height="34" rx="6" fill="#14060A" opacity=".82"/><text x="74" y="34" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="19" fill="#FFE1A0">${AMT[S.amt]}</text>`:'');
+/* 依序預先載入，換場景時不會空白 */
+addEventListener('load',async()=>{for(const n of IMG)await new Promise(ok=>{const i=new Image();i.onload=i.onerror=ok;i.src=`img/${n}.webp?v=0.4.0`})});
 const draw=t=>{$('#scr').innerHTML=svg(shot());if(t)$('#sub').innerHTML=`<span>${t}</span>`};
 
 /* 過場 */
@@ -192,7 +193,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  case'snd':sound=!sound;snd();beep();break;case'mot':still=!still;document.body.classList.toggle('still',still);t.textContent=still?'開啟動畫':'關閉動畫';break;
  case'leave':history.replaceState(null,'',location.pathname);render();break;case'demo':$('#err').textContent='下面是範例資料，不是真的客人。';$('#rep').innerHTML=report(DEMO,true);break;
  case'read':{const s=decode($('#paste').value);$('#err').textContent=s?'':'找不到正確的結果代碼，請確認整段訊息都有貼上。';$('#rep').innerHTML=s?report(s):'';if(s)$('#rep').scrollIntoView({behavior:calm()?'auto':'smooth'})}}});
-document.addEventListener('input',e=>{if(e.target.id==='amt'){S.amt=+e.target.value;$('#scr').innerHTML=svg(reel(S.amt)).replace('class="new"','');e.target.setAttribute('aria-valuetext',AMT[S.amt]);beep();save()}});
+document.addEventListener('input',e=>{if(e.target.id==='amt'){S.amt=+e.target.value;$('#scr').innerHTML=svg(shot()).replace('class="new"','');e.target.setAttribute('aria-valuetext',AMT[S.amt]);beep();save()}});
 document.addEventListener('change',e=>{if(e.target.id==='ok'){const ok=e.target.checked,l=$('#line');l.setAttribute('aria-disabled',!ok);if(ok){l.href='https://line.me/R/share?text='+encodeURIComponent($('#msg').textContent);l.target='_blank';l.rel='noopener'}else l.removeAttribute('href');$('#copy').disabled=!ok;$('#copied').textContent=''}});
 function snd(){const b=$('#snd');b.innerHTML=ic(sound?'volume-2':'volume-x');b.setAttribute('aria-pressed',sound)}
 $('#back').innerHTML=ic('arrow-left');snd();const route=()=>location.hash==='#agent'?agent():render(false);addEventListener('hashchange',route);route();
