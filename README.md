@@ -9,6 +9,5 @@
 - 設計規格：`docs/design/DESIGN.md`
 
 ## 圖片來源
-- 人物：MakeHuman 核心素材（CC0），自行調整與算圖
-- 柴犬：Microsoft Remix 3D（CC0），取自 ir-engine-assets-basic
+- 人物、狗：以 Blender 自行建模與算圖
 - 場景：以 Blender 自行建模與算圖
