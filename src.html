@@ -40,6 +40,8 @@ main{max-width:1160px;margin:auto;padding:4px 16px 32px}footer{max-width:1160px;
 .marq{background:var(--paper);color:var(--ink);border:8px solid var(--coin);border-radius:12px;padding:0;overflow:hidden;box-shadow:var(--sh)}.marq svg{display:block;width:100%;height:auto}
 .marq p{font-size:20px;text-align:center;padding:8px;background:var(--ink);color:var(--coin)}
 .facts{margin:0;padding:0;list-style:none;color:var(--rose);display:grid;gap:4px}.facts li{display:flex;gap:8px}.facts .i{margin-top:4px;color:var(--coin)}
+#boss{max-width:1160px;margin:12px auto 0;display:flex;gap:16px;align-items:center;justify-content:space-between;background:var(--red2);border-radius:8px;padding:6px 6px 6px 16px;width:calc(100% - 32px)}#boss[hidden]{display:none}#boss a{background:var(--coin);color:var(--ink);font-weight:700;border-radius:6px;padding:9px 18px;text-decoration:none}
+#ver{padding:12px 0;color:inherit}
 /* 銀幕與選項 */
 .set{display:grid;gap:14px}
 .screen{background:#14060A;border-radius:8px;box-shadow:0 0 0 6px var(--paper),0 0 60px 6px rgb(255 226 170/.28);overflow:hidden;position:relative;margin:6px}
@@ -81,8 +83,10 @@ dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;margin:0}dt
 </head>
 <body>
 <header id="top" hidden><button class="ic" id="back" aria-label="上一幕"></button><div id="bar" role="progressbar" aria-label="進度" aria-valuemin="0" aria-valuemax="7"></div><button class="ic" id="snd" aria-pressed="false" aria-label="音效"></button></header>
+<div id="boss" hidden><span>管理員</span><a href="admin.html">進入後台</a></div>
 <main id="app"></main>
-<footer><span>v0.4.0</span><button class="txt" id="mot">關閉動畫</button><span>內容僅供整理想法，不是投資或保險建議</span></footer>
+<footer><button id="ver" aria-label="版本 v0.5.0">v0.5.0</button><button class="txt" id="mot">關閉動畫</button><span>內容僅供整理想法，不是投資或保險建議</span></footer>
+<script src="copy.js?v=0.5.0"></script>
 <script>
 {
 const IC=/*ICONS*/{};
@@ -91,12 +95,18 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ic=
 const WHO=[['另一半','有人留一盞燈，晚歸才叫回家。','愛'],['孩子','他喊你的那一聲，比鬧鐘還有用。','愛'],['爸媽','小時候他們牽你，現在換你走慢一點。','責任'],['毛小孩','牠不懂存摺，只知道你會回來。','愛'],['好朋友','有些家人，是自己選的。','愛'],['就我自己','先把自己照顧好，故事才演得下去。','享受']];
 const TWI=[['突然病倒','假可以請，帳單不會跟著請假。','安全感'],['收入停了','房租不會問你，這個月過得好不好。','責任'],['我先離席','想讓愛的人，不必一夜之間變堅強。','愛'],['老了錢不夠','怕的不是變老，是要開口跟孩子拿。','骨氣'],['錢變薄了','同樣一百元，十年後的便當可能小一點。','成長'],['急著用錢','機會和意外，都不會先打電話。','安全感']];
 const END=[['晚餐照常開動','不管外面發生什麼，家裡那盞燈都亮著。','愛'],['慢慢去旅行','不趕假期，看到喜歡的路就轉彎。','享受'],['孩子追他的夢','那句「想學就去」，你說得很有底氣。','責任'],['安心把病養好','挑治療的時候，先問身體，再問錢包。','安全感'],['讓錢慢慢長大','今天種下的，交給時間照顧。','成長'],['有底氣說不','有一筆錢在身後，腰桿自然就直了。','骨氣']];
-const FILM=['晚餐照常開動','慢慢走的路','想學就去','好好休息的夏天','等一棵樹','這次我說了算'];
+const FILM=[];
 const AMT=['10 萬以下','10～30 萬','30～50 萬','50～100 萬','100～300 萬','300～500 萬','500～1000 萬','1000 萬以上'];
 const TIME=[['1 年內','短片','很快就要上映，手邊要留得住。'],['1～3 年','中篇','路不長，每一步都算數。'],['3～10 年','長片','有時間鋪陳，也有時間轉彎。'],['10 年以上','系列作','最好看的部分，都在後面幾集。'],['還沒定檔','未定','先寫劇本，日期慢慢想。']];
 const RISK=[['一點都不能少','溫馨日常片','平平淡淡，就是你要的那種好看。'],['少 5% 還行','輕喜劇','小小跌一跤，拍拍褲子繼續走。'],['少 10% 還行','公路片','有上坡有下坡，風景才完整。'],['少 20% 還行','冒險片','心跳快一點，你還握得住方向盤。'],['少更多也能等','太空史詩','飛得遠的人，知道回程要等。']];
 const PRO=[['醫療意外','把一部分帳單，先交給別人擔心。','依條款給付；沒用到通常不退','保險'],['壽險','把「我會照顧你們」，寫成白紙黑字。','身故等約定情況才給付','保險'],['儲蓄險','每個月寄一點點，給以後的自己。','提早解約，拿回的可能變少','保險（儲蓄）'],['投資型保單','一手護著家，一手留給成長。','有費用，不保本，可能虧損','保險加投資'],['股票基金','陪你看好的公司，走一段長路。','有漲有跌，可能賠錢','投資'],['存款','想用的那天，它就在那裡。','利息不高，但隨時能拿','其他（存款）']];
-const MOT={愛:'你做決定時，先想到的多半是別人。',責任:'答應過的事，你會想辦法做到。',安全感:'先把底顧好，你才能放心往前。',骨氣:'你不喜歡麻煩別人，也想自己作主。',享受:'日子要過得舒服，努力才有意義。',成長:'你願意等，也相信時間站在你這邊。'};
+const MOT={};
+/* 文案：先用上次存下的，再向後台取最新版；拿不到就用預設 */
+const CK='next-ten-copy',esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),T0=window.COPY.text;let TX={};
+function useCopy(ov){TX={};for(const k in T0){const v=ov&&typeof ov[k]==='string'&&ov[k].trim();TX[k]=esc(v||T0[k])}[['who',WHO,1],['twi',TWI,1],['end',END,1],['time',TIME,2],['risk',RISK,2],['pro',PRO,1]].forEach(([k,L,c])=>L.forEach((x,i)=>x[c]=TX[k+'.'+i]));END.forEach((x,i)=>FILM[i]=TX['film.'+i]);for(const m of ['愛','責任','安全感','骨氣','享受','成長'])MOT[m]=TX['mot.'+m]}
+let ov0=null;try{ov0=JSON.parse(localStorage.getItem(CK))}catch(e){}useCopy(ov0);
+const PID=(location.hostname.match(/^([a-z0-9-]+?)\.(web\.app|firebaseapp\.com)$/)||[])[1];
+async function freshCopy(){if(!PID)return;try{const q=await fetch(`https://firestore.googleapis.com/v1/projects/${PID}/databases/(default)/documents/site/content`,{cache:'no-store'});if(q.status===404){localStorage.removeItem(CK);return}if(!q.ok)return;const j=(await q.json()).fields.json.stringValue,o=JSON.parse(j);if(JSON.stringify(ov0)===j)return;ov0=o;try{localStorage.setItem(CK,j)}catch(e){}useCopy(o);if(S.step===0&&!busy&&location.hash!=='#agent')render(false)}catch(e){}}
 const KEY='next-ten-v1',fresh=()=>({step:0,who:[],twi:[],end:[],amt:3,time:-1,risk:-1,pro:[]});
 let S=fresh(),sound=false,still=false,busy=false,saved=null;try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.step>0&&Array.isArray(j.pro))saved=j}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},calm=()=>still||matchMedia('(prefers-reduced-motion:reduce)').matches,nap=ms=>new Promise(r=>setTimeout(r,ms));
@@ -163,18 +173,20 @@ const message=s=>`我導演了一部《${FILM[s.end[0]]}》
 推動我的力量：${motive(s)}
 結果代碼：${encode(s)}`;
 const V=[
-()=>`<div class="lobby"><div class="marq">${svg(full('en0',{who:[0,1,3]}))}<p class="serif">今晚上映</p></div><div class="stack"><h1 tabindex="-1">下一個十年，<wbr>你想怎麼演？</h1><p>你是主角，也是導演。選卡司、改劇情、寫結局，最後帶走一張你的電影海報。</p><div class="row"><button class="btn" id="begin">撕票入場</button>${saved?'<button class="btn line" id="resume">接著上次拍</button>':''}</div><ul class="facts"><li>${ic('check')}約 2 分鐘，不用填姓名或電話</li><li>${ic('check')}由你的保險顧問提供；要不要把結果傳給他，由你決定</li><li>${ic('check')}作答只留在這台裝置</li></ul></div></div>`,
-()=>wrap('誰會一直在你的電影裡？','最多選三位，他們會走進銀幕。','這部電影，從你開始。',multi('who',WHO),'卡司到齊'),
-()=>wrap('哪段劇情，<wbr>你最想提前改寫？','最多三段，先點最在意的。','每部好電影，都有轉折。',multi('twi',TWI),'改好了'),
-()=>wrap('片尾，<wbr>你想看到哪個畫面？','最多三個，第一個會變成片名。','燈亮之前，留給自己一個好結局。',multi('end',END),'就這樣收尾'),
-()=>wrap('這部片，<wbr>你想準備多少預算？','左右拉一拉，抓個大概就好。','預算不用很大，用對地方就好看。',`<input type="range" id="amt" min="0" max="7" value="${S.amt}" aria-label="金額範圍" aria-valuetext="${AMT[S.amt]}">`,'預算過關'),
-()=>wrap('這筆錢，<wbr>大概多久會用到？','片子越長，錢可以放越久。','有些故事很短，有些要演很久。',`<div class="opts rows ${S.time>=0?'chosen':''}">${TIME.map((x,i)=>`<button class="opt" data-k="time" data-i="${i}" aria-pressed="${S.time===i}"><span>${x[0]}<small>${x[1]}</small></span><span class="strip" style="width:${[16,28,42,60,8][i]}%"></span></button>`).join('')}</div>`,S.time>=0?'就這個檔期':''),
-()=>wrap('如果一年後帳面變少，<wbr>你能看到哪一種？','起伏越大的片，心臟要越大顆。','同一個故事，可以拍得很平靜，也可以很刺激。',`<div class="opts rows ${S.risk>=0?'chosen':''}">${RISK.map((x,i)=>`<button class="opt" data-k="risk" data-i="${i}" aria-pressed="${S.risk===i}"><span>${x[1]}<small>${x[0]}</small></span></button>`).join('')}</div>`,S.risk>=0?'就拍這種':''),
-()=>wrap('你想先看<wbr>哪支預告片？','最多三支。每支都有好看的地方，也有要先知道的事。','選你想多了解的，不是現在就要決定。',`<div class="opts">${PRO.map((x,i)=>`<button class="opt" data-k="pro" data-i="${i}"><span>${x[0]}</span><i>${x[1]}</i><small>${x[2]}</small><b></b></button>`).join('')}</div>`,'看首映','trail'),
+()=>`<div class="lobby"><div class="marq">${svg(full('en0',{who:[0,1,3]}))}<p class="serif">今晚上映</p></div><div class="stack"><h1 tabindex="-1">${TX['home.h']}</h1><p>${TX['home.p']}</p><div class="row"><button class="btn" id="begin">${TX['home.btn']}</button>${saved?'<button class="btn line" id="resume">接著上次拍</button>':''}</div><ul class="facts"><li>${ic('check')}約 2 分鐘，不用填姓名或電話</li><li>${ic('check')}由你的保險顧問提供；要不要把結果傳給他，由你決定</li><li>${ic('check')}作答只留在這台裝置</li></ul></div></div>`,
+()=>wrap(TX['s1.h'],TX['s1.p'],TX['s1.sub'],multi('who',WHO),TX['s1.btn']),
+()=>wrap(TX['s2.h'],TX['s2.p'],TX['s2.sub'],multi('twi',TWI),TX['s2.btn']),
+()=>wrap(TX['s3.h'],TX['s3.p'],TX['s3.sub'],multi('end',END),TX['s3.btn']),
+()=>wrap(TX['s4.h'],TX['s4.p'],TX['s4.sub'],`<input type="range" id="amt" min="0" max="7" value="${S.amt}" aria-label="金額範圍" aria-valuetext="${AMT[S.amt]}">`,TX['s4.btn']),
+()=>wrap(TX['s5.h'],TX['s5.p'],TX['s5.sub'],`<div class="opts rows ${S.time>=0?'chosen':''}">${TIME.map((x,i)=>`<button class="opt" data-k="time" data-i="${i}" aria-pressed="${S.time===i}"><span>${x[0]}<small>${x[1]}</small></span><span class="strip" style="width:${[16,28,42,60,8][i]}%"></span></button>`).join('')}</div>`,S.time>=0?'就這個檔期':''),
+()=>wrap(TX['s6.h'],TX['s6.p'],TX['s6.sub'],`<div class="opts rows ${S.risk>=0?'chosen':''}">${RISK.map((x,i)=>`<button class="opt" data-k="risk" data-i="${i}" aria-pressed="${S.risk===i}"><span>${x[1]}<small>${x[0]}</small></span></button>`).join('')}</div>`,S.risk>=0?'就拍這種':''),
+()=>wrap(TX['s7.h'],TX['s7.p'],TX['s7.sub'],`<div class="opts">${PRO.map((x,i)=>`<button class="opt" data-k="pro" data-i="${i}"><span>${x[0]}</span><i>${x[1]}</i><small>${x[2]}</small><b></b></button>`).join('')}</div>`,TX['s7.btn'],'trail'),
 ()=>{const m=motive(S);return `<div class="prem"><div class="poster"><div class="art">${svg(full(scene(S),S))}<h1 tabindex="-1">${FILM[S.end[0]]}</h1><p class="tl">${END[S.end[0]][1]}</p><p class="cr">主演　${stars(S)}<br>導演　你<br>${RISK[S.risk][1]}・${TIME[S.time][1]}・預算 ${AMT[S.amt]}</p></div></div><div class="stack"><div class="paper stack"><h2>推動你的力量：${m}</h2><p>${MOT[m]}</p><p class="small">你最想改寫的是「${TWI[S.twi[0]][0]}」。${TWI[S.twi[0]][1]}</p></div><div class="paper stack"><h2>你想先看的預告片</h2><ol class="think">${S.pro.map(i=>`<li>${PRO[i][0]}${tag(i)}<br><span class="small">${PRO[i][2]}</span></li>`).join('')}</ol></div><div class="paper stack"><h2>散場前想一想</h2><ul class="think">${thoughts(S).map(x=>`<li>${x}</li>`).join('')}</ul></div><p class="lead small">這是幫你整理想法的小遊戲，不是投資或保險建議，也不能代替正式的需求與風險評估。</p><div class="row"><button class="btn" id="next">看看要傳什麼給顧問</button><button class="btn line" id="again">重拍一次</button></div></div></div>`},
 ()=>`<div class="narrow stack"><h1 tabindex="-1">要把這部電影，<wbr>傳給你的保險顧問嗎？</h1><div class="paper stack"><p>下面就是會傳出去的全部內容。</p><pre class="msg" id="msg">${message(S)}</pre><p class="small">結果代碼就是上面這些作答，沒有其他資料。顧問會用它看到整理好的摘要，方便之後跟你討論。</p><label class="ck"><input type="checkbox" id="ok">我同意把這些內容傳給我的保險顧問</label><div class="row"><a class="btn" id="line" aria-disabled="true" role="link">${ic('send')}打開 LINE，選顧問傳送</a><button class="btn line" id="copy" disabled>${ic('copy')}複製文字</button></div><p class="small" id="copied" role="status"></p></div><div><button class="btn line" id="again">先不傳，重拍一次</button></div></div>`];
+/* 管理員入口：只有在這台裝置登入過後台的管理員看得到；第一次進入可連點版本號 5 下 */
+const boss=()=>{try{return localStorage.getItem('next-ten-admin')==='1'}catch(e){return false}};let taps=0,tt=0;$('#ver').addEventListener('click',()=>{const n=Date.now();taps=n-tt<1500?taps+1:1;tt=n;if(taps>=5)location.href='admin.html'});
 function sync(){const f=F[S.step];if(!f)return;const a=S[f[0]];$$(`[data-k=${f[0]}]`).forEach((b,i)=>{const k=a.indexOf(i);b.setAttribute('aria-pressed',k>=0);b.querySelector('b').textContent=k<0?'':f[0]==='who'?'✓':k+1});$('#next').disabled=!a.length}
-function render(focus=true){const n=S.step;$('#app').innerHTML=`<div class="in">${V[n]()}</div>`;$('#top').hidden=n===0;$('#bar').innerHTML=[1,2,3,4,5,6,7].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('');$('#bar').setAttribute('aria-valuenow',Math.min(n,7));if($('#scr'))draw();sync();if(focus){scrollTo(0,0);$('h1').focus({preventScroll:true})}if(n)save()}
+function render(focus=true){const n=S.step;$('#app').innerHTML=`<div class="in">${V[n]()}</div>`;$('#top').hidden=n===0;$('#boss').hidden=!(n===0&&boss());$('#bar').innerHTML=[1,2,3,4,5,6,7].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('');$('#bar').setAttribute('aria-valuenow',Math.min(n,7));if($('#scr'))draw();sync();if(focus){scrollTo(0,0);$('h1').focus({preventScroll:true})}if(n)save()}
 function go(d){if(busy)return;const m=S.step+d,f=()=>{S.step=m;render()};d>0?trans(m,f):f()}
 function restart(){S=fresh();saved=null;try{localStorage.removeItem(KEY)}catch(e){}render()}
 /* 業務員頁 */
@@ -182,7 +194,7 @@ const TALK={愛:'他先想到的是別人。從「家人的日常怎麼維持」
 function asks(s){const o=[],k=risky(s);if(s.risk===0&&k.length)o.push(`你希望帳面一點都不能少，又想了解${names(k,PRO)}。這兩件事哪個比較重要？`);if(s.time===0)o.push('這筆錢 1 年內會用在哪裡？要先留多少現金才安心？');o.push(['你最擔心的是醫療費用，還是不能工作的那段時間？','如果收入停三個月，家裡哪一筆支出最不能停？','如果少了你的收入，家人需要多久才能調整過來？','你理想的退休生活，一個月大概需要多少錢？','這筆錢最長可以放幾年不動？','上一次臨時要用一筆錢，是什麼情況？'][s.twi[0]],`片尾你選了「${END[s.end[0]][0]}」，那個畫面大概是幾年後？`,'手上現有的保單，上次整理是什麼時候？');return o.slice(0,3)}
 const report=(s,demo)=>{const m=motive(s),hard=s.pro.includes(3)&&(s.risk===0||s.time===0);return `<div class="two in"><div class="stack"><div class="paper stack"><h2>${demo?'範例客人':'客人'}的電影《${FILM[s.end[0]]}》</h2><dl><dt>主演</dt><dd>${names(s.who,WHO)}</dd><dt>想改寫</dt><dd>${num(s.twi,TWI)}</dd><dt>想要結局</dt><dd>${num(s.end,END)}</dd><dt>金額</dt><dd>${AMT[s.amt]}</dd><dt>多久會用到</dt><dd>${TIME[s.time][0]}</dd><dt>帳面變少</dt><dd>${RISK[s.risk][0]}</dd></dl></div><div class="paper stack"><h2>想先了解</h2><ol class="think">${s.pro.map(i=>`<li>${PRO[i][0]}${tag(i)}</li>`).join('')}</ol></div></div><div class="stack">${hard?'<p class="flag">先確認適合度：客人不能接受虧損，或 1 年內會用到這筆錢，卻想了解投資型保單。</p>':''}<div class="paper stack"><h2>可能的動機：${m}</h2><p>${TALK[m]}</p></div><div class="paper stack"><h2>面談可以問</h2><ol class="think">${asks(s).map(q=>`<li>${q}</li>`).join('')}</ol><p class="small">動機是用遊戲選項推算的，只供聊天參考，不能代替公司正式的需求分析與適合度評估。</p></div></div></div>`};
 const DEMO={who:[0,1],twi:[2,0,4],end:[0,2],amt:4,time:2,risk:1,pro:[1,3,0]};
-function agent(){$('#top').hidden=true;$('#app').innerHTML=`<div class="stack in" style="padding-top:12px"><div><h1 tabindex="-1">貼上客人的 LINE 訊息</h1><p class="lead">整段貼上，會自動找出結果代碼。內容只在這個畫面處理，不會上傳。</p></div><div class="paper stack"><textarea id="paste" aria-label="客人的訊息或結果代碼" placeholder="結果代碼：XXXX-XXXX-XXXX-XXXX"></textarea><div class="row"><button class="btn" id="read">看客人摘要</button><button class="btn line" id="demo">看範例</button></div><p id="err" role="status"></p></div><div id="rep"></div><div class="paper stack"><h2>傳給客人的連結</h2><p class="small">客人從 LINE 點開時，會直接用手機的瀏覽器打開。</p><pre class="msg" id="glink">${location.origin+location.pathname}?openExternalBrowser=1</pre><div><button class="btn line" id="gcopy">${ic('copy')}複製客人連結</button></div><p class="small" id="gok" role="status"></p></div><div class="row"><button class="btn line" id="leave">回客人頁</button><a class="txt" href="https://portaly.cc/rcj811/support" target="_blank" rel="noopener">贊助這個網站</a></div></div>`;scrollTo(0,0);$('h1').focus({preventScroll:true})}
+function agent(){$('#top').hidden=true;$('#boss').hidden=true;$('#app').innerHTML=`<div class="stack in" style="padding-top:12px"><div><h1 tabindex="-1">貼上客人的 LINE 訊息</h1><p class="lead">整段貼上，會自動找出結果代碼。內容只在這個畫面處理，不會上傳。</p></div><div class="paper stack"><textarea id="paste" aria-label="客人的訊息或結果代碼" placeholder="結果代碼：XXXX-XXXX-XXXX-XXXX"></textarea><div class="row"><button class="btn" id="read">看客人摘要</button><button class="btn line" id="demo">看範例</button></div><p id="err" role="status"></p></div><div id="rep"></div><div class="paper stack"><h2>傳給客人的連結</h2><p class="small">客人從 LINE 點開時，會直接用手機的瀏覽器打開。</p><pre class="msg" id="glink">${location.origin+location.pathname}?openExternalBrowser=1</pre><div><button class="btn line" id="gcopy">${ic('copy')}複製客人連結</button></div><p class="small" id="gok" role="status"></p></div><div class="row"><button class="btn line" id="leave">回客人頁</button><a class="btn line" href="admin.html">回後台</a><a class="txt" href="https://portaly.cc/rcj811/support" target="_blank" rel="noopener">贊助這個網站</a></div></div>`;scrollTo(0,0);$('h1').focus({preventScroll:true})}
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t||busy)return;const k=t.dataset.k,i=+t.dataset.i;
  if(k==='time'||k==='risk'){S[k]=i;save();$$(`[data-k=${k}]`).forEach(b=>b.setAttribute('aria-pressed',b===t));t.parentElement.classList.add('chosen');draw((k==='time'?TIME:RISK)[i][2]);beep();busy=true;setTimeout(()=>{busy=false;go(1)},1300);return}
  if(k){const a=S[k],L=F[S.step][1],j=a.indexOf(i);if(j>=0)a.splice(j,1);else if(k==='who'&&(i===5||a.includes(5)))S.who=[i];else{if(a.length>2)a.pop();a.push(i)}const z=S[k];draw(j>=0?(z.length?L[z.at(-1)][1]:'再挑挑看，不急。'):L[i][1]);sync();save();beep();return}
@@ -196,7 +208,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
 document.addEventListener('input',e=>{if(e.target.id==='amt'){S.amt=+e.target.value;$('#scr').innerHTML=svg(shot()).replace('class="new"','');e.target.setAttribute('aria-valuetext',AMT[S.amt]);beep();save()}});
 document.addEventListener('change',e=>{if(e.target.id==='ok'){const ok=e.target.checked,l=$('#line');l.setAttribute('aria-disabled',!ok);if(ok){l.href='https://line.me/R/share?text='+encodeURIComponent($('#msg').textContent);l.target='_blank';l.rel='noopener'}else l.removeAttribute('href');$('#copy').disabled=!ok;$('#copied').textContent=''}});
 function snd(){const b=$('#snd');b.innerHTML=ic(sound?'volume-2':'volume-x');b.setAttribute('aria-pressed',sound)}
-$('#back').innerHTML=ic('arrow-left');snd();const route=()=>location.hash==='#agent'?agent():render(false);addEventListener('hashchange',route);route();
+$('#back').innerHTML=ic('arrow-left');snd();const route=()=>location.hash==='#agent'?agent():render(false);addEventListener('hashchange',route);route();freshCopy();
 }
 </script>
 </body>

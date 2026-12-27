@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/site/owner)
+        && get(/databases/$(database)/documents/site/owner).data.uid == request.auth.uid;
+    }
+    // 管理員：第一位登入並按下「設為管理員」的人，之後不能更改
+    match /site/owner {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['uid', 'at'])
+        && request.resource.data.uid == request.auth.uid;
+    }
+    // 文案：任何人可讀，只有管理員能改
+    match /site/content {
+      allow get: if true;
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['json', 'prev', 'at'])
+        && request.resource.data.json is string && request.resource.data.json.size() < 60000
+        && request.resource.data.prev is string && request.resource.data.prev.size() < 60000;
+    }
+  }
+}
