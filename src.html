@@ -85,14 +85,14 @@ dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;margin:0}dt
 <header id="top" hidden><button class="ic" id="back" aria-label="上一幕"></button><div id="bar" role="progressbar" aria-label="進度" aria-valuemin="0" aria-valuemax="7"></div><button class="ic" id="snd" aria-pressed="false" aria-label="音效"></button></header>
 <div id="boss" hidden><span>管理員</span><a href="admin.html">進入後台</a></div>
 <main id="app"></main>
-<footer><button id="ver" aria-label="版本 v0.5.1">v0.5.1</button><button class="txt" id="mot">關閉動畫</button><span>內容僅供整理想法，不是投資或保險建議</span></footer>
+<footer><button id="ver" aria-label="版本 v0.5.2">v0.5.2</button><button class="txt" id="mot">關閉動畫</button><span>內容僅供整理想法，不是投資或保險建議</span></footer>
 <script src="copy.js?v=0.5.0"></script>
 <script>
 {
 const IC=/*ICONS*/{};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 /* 內容：[選項, 字幕文案, 動機] */
-const WHO=[['另一半','有人留一盞燈，晚歸才叫回家。','愛'],['孩子','他喊你的那一聲，比鬧鐘還有用。','愛'],['爸媽','小時候他們牽你，現在換你走慢一點。','責任'],['毛小孩','牠不懂存摺，只知道你會回來。','愛'],['好朋友','有些家人，是自己選的。','愛'],['就我自己','先把自己照顧好，故事才演得下去。','享受']];
+const WHO=[['另一半','有人留一盞燈，晚歸才叫回家。','愛'],['孩子','他喊你的那一聲，比鬧鐘還有用。','愛'],['爸媽','小時候他們牽你，現在換你走慢一點。','責任'],['毛小孩','牠不懂存摺，只知道你會回來。','愛'],['好朋友','有些家人，是自己選的。','愛'],['我自己','先把自己照顧好，故事才演得下去。','享受']];
 const TWI=[['突然病倒','假可以請，帳單不會跟著請假。','安全感'],['收入停了','房租不會問你，這個月過得好不好。','責任'],['我先離席','想讓愛的人，不必一夜之間變堅強。','愛'],['老了錢不夠','怕的不是變老，是要開口跟孩子拿。','骨氣'],['錢變薄了','同樣一百元，十年後的便當可能小一點。','成長'],['急著用錢','機會和意外，都不會先打電話。','安全感']];
 const END=[['晚餐照常開動','不管外面發生什麼，家裡那盞燈都亮著。','愛'],['慢慢去旅行','不趕假期，看到喜歡的路就轉彎。','享受'],['孩子追他的夢','那句「想學就去」，你說得很有底氣。','責任'],['安心把病養好','挑治療的時候，先問身體，再問錢包。','安全感'],['讓錢慢慢長大','今天種下的，交給時間照顧。','成長'],['有底氣說不','有一筆錢在身後，腰桿自然就直了。','骨氣']];
 const FILM=[];
@@ -197,8 +197,8 @@ const DEMO={who:[0,1],twi:[2,0,4],end:[0,2],amt:4,time:2,risk:1,pro:[1,3,0]};
 function agent(){$('#top').hidden=true;$('#boss').hidden=true;$('#app').innerHTML=`<div class="stack in" style="padding-top:12px"><div><h1 tabindex="-1">貼上客人的 LINE 訊息</h1><p class="lead">整段貼上，會自動找出結果代碼。內容只在這個畫面處理，不會上傳。</p></div><div class="paper stack"><textarea id="paste" aria-label="客人的訊息或結果代碼" placeholder="結果代碼：XXXX-XXXX-XXXX-XXXX"></textarea><div class="row"><button class="btn" id="read">看客人摘要</button><button class="btn line" id="demo">看範例</button></div><p id="err" role="status"></p></div><div id="rep"></div><div class="paper stack"><h2>傳給客人的連結</h2><p class="small">客人從 LINE 點開時，會直接用手機的瀏覽器打開。</p><pre class="msg" id="glink">${location.origin+location.pathname}?openExternalBrowser=1</pre><div><button class="btn line" id="gcopy">${ic('copy')}複製客人連結</button></div><p class="small" id="gok" role="status"></p></div><div class="row"><button class="btn line" id="leave">回客人頁</button><a class="btn line" href="admin.html">回後台</a><a class="txt" href="https://portaly.cc/rcj811/support" target="_blank" rel="noopener">贊助這個網站</a></div></div>`;scrollTo(0,0);$('h1').focus({preventScroll:true})}
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t||busy)return;const k=t.dataset.k,i=+t.dataset.i;
  if(k==='time'||k==='risk'){S[k]=i;save();$$(`[data-k=${k}]`).forEach(b=>b.setAttribute('aria-pressed',b===t));t.parentElement.classList.add('chosen');draw((k==='time'?TIME:RISK)[i][2]);beep();busy=true;setTimeout(()=>{busy=false;go(1)},1300);return}
- if(k){const a=S[k],L=F[S.step][1],j=a.indexOf(i);if(j>=0)a.splice(j,1);else if(k==='who'&&(i===5||a.includes(5)))S.who=[i];else{if(a.length>2)a.pop();a.push(i)}const z=S[k];draw(j>=0?(z.length?L[z.at(-1)][1]:'再挑挑看，不急。'):L[i][1]);sync();save();beep();return}
- switch(t.id){case'begin':S=fresh();go(1);break;case'resume':S=saved;render();break;case'next':go(1);break;case'back':go(-1);break;case'again':restart();break;
+ if(k){const a=S[k],L=F[S.step][1],j=a.indexOf(i);if(j>=0)a.splice(j,1);else if(a.length>2){draw('已經選滿三個，先點掉一個再換。');return}else a.push(i);const z=S[k];draw(j>=0?(z.length?L[z.at(-1)][1]:'再挑挑看，不急。'):L[i][1]);sync();save();beep();return}
+ switch(t.id){case'begin':S=fresh();go(1);break;case'resume':S={...saved};render();break;case'next':go(1);break;case'back':if(S.step===1){saved={...S,step:1};go(-1);try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(x){}}else go(-1);break;case'again':restart();break;
  case'line':if(t.getAttribute('aria-disabled')==='true'){e.preventDefault();$('#copied').textContent='請先勾選同意。'}break;
  case'copy':{const say=m=>$('#copied').textContent=m,sel=()=>{getSelection().selectAllChildren($('#msg'));say('文字已選取，請長按複製。')};try{navigator.clipboard.writeText($('#msg').textContent).then(()=>say('已複製，到 LINE 貼給顧問就可以了。'),sel)}catch(x){sel()}break}
  case'gcopy':{const say=m=>$('#gok').textContent=m,sel=()=>{getSelection().selectAllChildren($('#glink'));say('連結已選取，請長按複製。')};try{navigator.clipboard.writeText($('#glink').textContent).then(()=>say('已複製，貼到 LINE 就可以傳給客人。'),sel)}catch(x){sel()}break}
