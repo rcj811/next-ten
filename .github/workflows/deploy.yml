@@ -36,7 +36,7 @@ jobs:
           if npx --yes firebase-tools@13 deploy --only firestore:rules --project "$PROJECT" --non-interactive; then
             echo "### 文案後台權限規則已更新" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "::warning::文案後台還不能用：請先在 Firebase 建立 Firestore 資料庫"
+            echo "::warning::資料庫規則沒有自動更新（部署金鑰沒有這項權限）。請到後台按「複製規則」，貼到 Firebase 的 Firestore 規則頁"
           fi
           echo "### 已部署 $VER：https://$PROJECT.web.app" >> "$GITHUB_STEP_SUMMARY"
       - name: 尚未設定部署金鑰

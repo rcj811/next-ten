@@ -12,3 +12,5 @@
 ## 圖片來源
 - 人物、狗：以 Blender 自行建模與算圖
 - 場景：以 Blender 自行建模與算圖
+
+資料庫規則（`firestore.rules`）改過後，要手動貼到 Firebase 主控台的 Firestore 規則頁；部署金鑰沒有這項權限。
