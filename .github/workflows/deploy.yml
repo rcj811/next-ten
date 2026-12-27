@@ -1,0 +1,43 @@
+name: 部署到 Firebase
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: 產生網頁
+        run: python3 build.py
+      - name: 取出版本號
+        run: echo "VER=$(grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' src.html | head -1)" >> "$GITHUB_ENV"
+      - name: 上傳網站檔案（可下載）
+        uses: actions/upload-artifact@v5
+        with:
+          name: next-ten-web-${{ env.VER }}
+          path: public
+      - name: 部署到 Firebase Hosting
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        if: ${{ env.SA != '' }}
+        run: |
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          PROJECT=$(node -e "try{const j=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));if(!j.project_id||!j.private_key)throw 0;console.log(j.project_id)}catch(e){process.exit(1)}" "$RUNNER_TEMP/sa.json") \
+            || { echo '::error::FIREBASE_SERVICE_ACCOUNT 不是有效的金鑰 JSON，請重新貼上整個 .json 檔內容'; exit 1; }
+          sed -i "s#__SITE__#https://$PROJECT.web.app#g" public/index.html
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          npx --yes firebase-tools@13 deploy --only hosting --project "$PROJECT" --non-interactive
+          echo "### 已部署 $VER：https://$PROJECT.web.app" >> "$GITHUB_STEP_SUMMARY"
+      - name: 尚未設定部署金鑰
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        if: ${{ env.SA == '' }}
+        run: |
+          echo "::warning::還沒設定 FIREBASE_SERVICE_ACCOUNT，這次只產生網頁、不部署。"
+          echo "### 尚未部署：請到 Settings → Secrets and variables → Actions 加入 FIREBASE_SERVICE_ACCOUNT" >> "$GITHUB_STEP_SUMMARY"

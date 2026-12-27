@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下一個十年</title>
+<meta name="claude:search" content="老戲院風格的互動小遊戲：你是導演也是主角，選卡司、劇情、結局、預算、片長、片型和想看的預告片，大銀幕上的畫面會跟著改變，最後得到一張自己的電影海報，再決定要不要傳給保險顧問。也包含業務員摘要頁。">
+<meta name="robots" content="noindex">
+<meta name="description" content="你是主角，也是導演。選卡司、改劇情、寫結局，帶走一張你的電影海報。">
+<meta property="og:title" content="下一個十年，你想怎麼演？"><meta property="og:description" content="約 2 分鐘的互動小遊戲，做一張屬於你的電影海報。"><meta property="og:type" content="website"><meta property="og:image" content="__SITE__/img/share.jpg">
+<link rel="icon" href="img/icon.png"><link rel="preload" as="image" href="img/en0.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:dark;--red:#8F1D2F;--red2:#5E0F1D;--paper:#FFF6E6;--coin:#F2B134;--coin2:#A8700B;--teal:#0E6F70;--ink:#2A0D14;--ink2:#6B4A4B;--rose:#F6D5CC;--sh:0 10px 28px rgb(30 0 8/.4)}
+@property --r{syntax:'<percentage>';inherits:true;initial-value:100%}
+*{box-sizing:border-box;min-width:0}html{background:var(--red)}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--paper);background:repeating-linear-gradient(90deg,#8F1D2F 0 36px,#87192A 36px 72px);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,.serif{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;line-height:1.35;margin:0;text-wrap:balance}h1{font-size:28px;word-break:keep-all;overflow-wrap:anywhere}h1:focus{outline:none}h2{font-size:20px}p{margin:0}
+button,.btn{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;text-align:start}
+:focus-visible{outline:3px solid var(--coin);outline-offset:3px}.paper :focus-visible{outline-color:var(--teal)}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:8px 28px;border-radius:8px;background:var(--coin);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:0 4px 0 var(--coin2);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:none}.btn[disabled],.btn[aria-disabled=true]{background:#B98A8C;color:#3B0A14;box-shadow:none;cursor:not-allowed}
+.btn.line{background:none;color:var(--paper);box-shadow:inset 0 0 0 2px var(--rose)}.paper .btn.line{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.txt{min-height:44px;padding:8px 4px;color:var(--rose);text-decoration:underline;text-underline-offset:4px}
+header{display:flex;align-items:center;gap:8px;max-width:1160px;margin:auto;padding:4px 16px;min-height:56px}header[hidden]{display:none}
+.ic{display:grid!important;place-items:center;width:44px;height:44px;border-radius:50%}
+#bar{flex:1;display:flex;gap:4px;height:14px}#bar i{flex:1;border-radius:3px;background:var(--red2);transition:background .4s}#bar i.on{background:var(--coin)}
+main{max-width:1160px;margin:auto;padding:4px 16px 32px}footer{max-width:1160px;margin:auto;padding:12px 16px 24px;font-size:14px;color:var(--rose);display:flex;flex-wrap:wrap;gap:0 16px;align-items:center}
+.stack{display:grid;gap:16px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.lead{color:var(--rose)}.small{font-size:14px;color:var(--ink2);line-height:1.6}.lead.small{color:var(--rose)}
+.paper{background:var(--paper);color:var(--ink);border-radius:12px;padding:20px;box-shadow:var(--sh)}
+.in{animation:in .3s ease-out}@keyframes in{from{opacity:0}}
+.still *,.still{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 開場戲票 */
+.lobby{display:grid;gap:24px;align-items:center;padding-top:12px}.lobby h1{font-size:40px;line-height:1.25}
+.marq{background:var(--paper);color:var(--ink);border:8px solid var(--coin);border-radius:12px;padding:0;overflow:hidden;box-shadow:var(--sh)}.marq svg{display:block;width:100%;height:auto}
+.marq p{font-size:20px;text-align:center;padding:8px;background:var(--ink);color:var(--coin)}
+.facts{margin:0;padding:0;list-style:none;color:var(--rose);display:grid;gap:4px}.facts li{display:flex;gap:8px}.facts .i{margin-top:4px;color:var(--coin)}
+/* 銀幕與選項 */
+.set{display:grid;gap:14px}
+.screen{background:#14060A;border-radius:8px;box-shadow:0 0 0 6px var(--paper),0 0 60px 6px rgb(255 226 170/.28);overflow:hidden;position:relative;margin:6px}
+.screen svg{display:block;width:100%;height:auto}.screen .new{animation:cut .5s ease-out}@keyframes cut{from{opacity:0;transform:scale(1.04)}}
+.screen .new{transform-origin:50% 50%}
+.sub{min-height:52px;display:grid;place-items:center;padding:8px 12px;font-family:"Noto Serif TC",serif;font-weight:700;font-size:16px;line-height:1.5;text-align:center;color:#FFF1CF}.sub span{animation:rise .45s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.ask p{color:var(--rose)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{position:relative;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 14px 8px 18px;background:var(--paper);color:var(--ink);border-radius:8px;line-height:1.35;font-weight:700;transition:transform .2s cubic-bezier(.3,1.5,.5,1),background .2s,opacity .2s;-webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000);mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000)}
+.opt:active{transform:scale(.97)}.opt[aria-pressed=true]{background:var(--coin)}.opt b{margin-inline-start:auto;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red2);color:#fff;font-size:14px}.opt b:empty{display:none}
+.opts.rows{grid-template-columns:minmax(0,1fr)}.rows .opt{min-height:52px}.rows small{display:block;font-weight:400;font-size:14px;color:var(--ink2)}.rows .opt[aria-pressed=true] small{color:var(--ink)}
+.chosen .opt:not([aria-pressed=true]){opacity:.45}
+.strip{margin-inline-start:auto;height:24px;background:repeating-linear-gradient(90deg,var(--teal) 0 14px,var(--ink) 14px 18px);border-block:4px dotted var(--ink);background-clip:padding-box}
+.trail .opt{align-items:flex-start;flex-direction:column;gap:2px;padding:10px 12px 10px 18px}.trail .opt i{font:700 16px/1.45 "Noto Serif TC",serif;color:var(--red)}.trail .opt[aria-pressed=true] i{color:var(--red2)}.trail .opt small{font-weight:400;font-size:14px;color:var(--ink2);line-height:1.4}.trail .opt[aria-pressed=true] small{color:var(--ink)}.trail .opt b{position:absolute;right:8px;top:8px}
+.go{min-height:56px;display:flex;justify-content:center}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:52px;background:none;margin:0;cursor:pointer}
+input::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,var(--ink) 0 12px,#7D3340 12px 16px)}input::-moz-range-track{height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,var(--ink) 0 12px,#7D3340 12px 16px)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-15px;border-radius:50%;background:var(--coin);border:6px solid var(--paper);box-shadow:var(--sh)}input::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--coin);border:6px solid var(--paper)}
+/* 海報 */
+.prem{display:grid;gap:20px;align-items:start}
+.poster{background:var(--paper);color:var(--ink);padding:12px;border-radius:4px;box-shadow:var(--sh);max-width:420px;width:100%;margin:0 auto;animation:post .8s cubic-bezier(.2,.9,.3,1)}@keyframes post{from{transform:translateY(60px) rotate(-4deg);opacity:0}}
+.poster .art{background:var(--red2);color:var(--paper);overflow:hidden;text-align:center;padding-bottom:16px}.poster svg{display:block;width:100%;height:auto}
+.poster h1{font-size:40px;padding:12px 12px 4px;color:var(--coin)}.poster .tl{font:700 16px/1.6 "Noto Serif TC",serif;padding:0 16px}.poster .cr{font-size:14px;line-height:1.7;padding:12px 16px 0;color:var(--rose)}
+.think{margin:0;padding-inline-start:1.3em;display:grid;gap:8px}.tg{display:inline-block;font-size:14px;line-height:24px;padding:0 10px;border-radius:4px;background:#F7DFA6;margin-inline-start:6px}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;background:#F6E6CB;border-radius:8px;padding:16px;font:inherit;margin:0;user-select:text}
+.ck{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer;font-weight:700}.ck input{width:28px;height:28px;flex:none;accent-color:var(--teal)}
+textarea{width:100%;min-height:128px;font:inherit;padding:12px;border-radius:8px;border:2px solid var(--ink2);background:#fff;color:var(--ink)}
+dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;margin:0}dt{color:var(--ink2)}dd{margin:0;font-weight:700}.flag{background:var(--ink);color:#fff;border-left:0;border-radius:8px;padding:12px 16px}
+.two{display:grid;gap:20px;align-items:start}.narrow{max-width:720px;margin:auto}
+/* 過場 */
+#tx{position:fixed;inset:0;z-index:50;overflow:hidden;cursor:pointer}#tx .s{position:absolute}#tx .cap{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;opacity:0;color:#FFF1CF}#tx .cap strong{font:900 40px/1.3 "Noto Serif TC",serif}#tx .cap span{font-size:20px;line-height:1.5}
+#tx .pl{display:grid;gap:8px;justify-items:center}#tx .p-curtain,#tx .p-strip{background:#2A0D14;border:4px solid var(--coin);border-radius:8px;padding:20px 32px}#tx .clap{width:150px;overflow:visible}#tx .arm{transform-origin:8px 40px;animation:clap .5s .35s cubic-bezier(.6,0,.9,.5) backwards}@keyframes clap{from{transform:rotate(-28deg)}}
+#tx .num{font:900 120px/1 "Noto Serif TC",serif}#tx .dial{width:200px;height:200px;border-radius:50%;border:6px solid currentColor;display:grid;place-items:center;position:relative}#tx .dial::after{content:"";position:absolute;left:50%;top:0;width:4px;height:50%;background:currentColor;transform-origin:50% 100%;animation:spin .33s linear 3}@keyframes spin{to{transform:rotate(360deg)}}
+@media(min-width:700px){main{padding-inline:32px}header,footer{padding-inline:32px}.opts{gap:14px}.opt{min-height:68px}.sub{font-size:20px;min-height:64px}.trail .opts{grid-template-columns:repeat(2,minmax(0,1fr))}#tx .cap strong{font-size:56px}.lobby h1{font-size:56px}.paper{padding:28px}.poster{padding:16px}}
+@media(min-width:960px){.lobby{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:calc(100vh - 110px)}.lobby .marq{order:2}.set{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:20px 36px;align-items:center;min-height:calc(100vh - 150px)}.set.trail{grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr)}.prem{grid-template-columns:400px minmax(0,1fr);gap:36px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px) and (max-height:740px){.opt{min-height:58px}.trail .opt{padding-block:6px}h1{font-size:28px}.rows .opt{min-height:54px}.opts{gap:10px}main{padding-bottom:8px}footer{padding-block:4px}.set{min-height:calc(100vh - 116px)}}
+@media(max-width:340px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header id="top" hidden><button class="ic" id="back" aria-label="上一幕"></button><div id="bar" role="progressbar" aria-label="進度" aria-valuemin="0" aria-valuemax="7"></div><button class="ic" id="snd" aria-pressed="false" aria-label="音效"></button></header>
+<main id="app"></main>
+<footer><span>v0.2.0</span><button class="txt" id="mot">關閉動畫</button><span>測試中，尚未正式對外使用</span></footer>
+<script>
+{
+const IC=/*ICONS*/{};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+/* 內容：[選項, 字幕文案, 動機] */
+const WHO=[['另一半','有人留一盞燈，晚歸才叫回家。','愛'],['孩子','他喊你的那一聲，比鬧鐘還有用。','愛'],['爸媽','小時候他們牽你，現在換你走慢一點。','責任'],['毛小孩','牠不懂存摺，只知道你會回來。','愛'],['好朋友','有些家人，是自己選的。','愛'],['就我自己','先把自己照顧好，故事才演得下去。','享受']];
+const TWI=[['突然病倒','假可以請，帳單不會跟著請假。','安全感'],['收入停了','房租不會問你，這個月過得好不好。','責任'],['我先離席','想讓愛的人，不必一夜之間變堅強。','愛'],['老了錢不夠','怕的不是變老，是要開口跟孩子拿。','骨氣'],['錢變薄了','同樣一百元，十年後的便當可能小一點。','成長'],['急著用錢','機會和意外，都不會先打電話。','安全感']];
+const END=[['晚餐照常開動','不管外面發生什麼，家裡那盞燈都亮著。','愛'],['慢慢去旅行','不趕假期，看到喜歡的路就轉彎。','享受'],['孩子追他的夢','那句「想學就去」，你說得很有底氣。','責任'],['安心把病養好','挑治療的時候，先問身體，再問錢包。','安全感'],['讓錢慢慢長大','今天種下的，交給時間照顧。','成長'],['有底氣說不','有一筆錢在身後，腰桿自然就直了。','骨氣']];
+const FILM=['晚餐照常開動','慢慢走的路','想學就去','好好休息的夏天','等一棵樹','這次我說了算'];
+const AMT=['10 萬以下','10～30 萬','30～50 萬','50～100 萬','100～300 萬','300～500 萬','500～1000 萬','1000 萬以上'];
+const TIME=[['1 年內','短片','很快就要上映，手邊要留得住。'],['1～3 年','中篇','路不長，每一步都算數。'],['3～10 年','長片','有時間鋪陳，也有時間轉彎。'],['10 年以上','系列作','最好看的部分，都在後面幾集。'],['還沒定檔','未定','先寫劇本，日期慢慢想。']];
+const RISK=[['一點都不能少','溫馨日常片','平平淡淡，就是你要的那種好看。'],['少 5% 還行','輕喜劇','小小跌一跤，拍拍褲子繼續走。'],['少 10% 還行','公路片','有上坡有下坡，風景才完整。'],['少 20% 還行','冒險片','心跳快一點，你還握得住方向盤。'],['少更多也能等','太空史詩','飛得遠的人，知道回程要等。']];
+const PRO=[['醫療意外','把一部分帳單，先交給別人擔心。','依條款給付；沒用到通常不退','保險'],['壽險','把「我會照顧你們」，寫成白紙黑字。','身故等約定情況才給付','保險'],['儲蓄險','每個月寄一點點，給以後的自己。','提早解約，拿回的可能變少','保險（儲蓄）'],['投資型保單','一手護著家，一手留給成長。','有費用，不保本，可能虧損','保險加投資'],['股票基金','陪你看好的公司，走一段長路。','有漲有跌，可能賠錢','投資'],['存款','想用的那天，它就在那裡。','利息不高，但隨時能拿','其他（存款）']];
+const MOT={愛:'你做決定時，先想到的多半是別人。',責任:'答應過的事，你會想辦法做到。',安全感:'先把底顧好，你才能放心往前。',骨氣:'你不喜歡麻煩別人，也想自己作主。',享受:'日子要過得舒服，努力才有意義。',成長:'你願意等，也相信時間站在你這邊。'};
+const KEY='next-ten-v1',fresh=()=>({step:0,who:[],twi:[],end:[],amt:3,time:-1,risk:-1,pro:[]});
+let S=fresh(),sound=false,still=false,busy=false,saved=null;try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.step>0&&Array.isArray(j.pro))saved=j}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},calm=()=>still||matchMedia('(prefers-reduced-motion:reduce)').matches,nap=ms=>new Promise(r=>setTimeout(r,ms));
+let ac;const beep=()=>{if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const t=ac.currentTime;[523,784].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.07);g.gain.linearRampToValueAtTime(.07,t+i*.07+.01);g.gain.exponentialRampToValueAtTime(.0001,t+i*.07+.3);o.connect(g).connect(ac.destination);o.start(t+i*.07);o.stop(t+i*.07+.32)})}catch(e){}};
+/* 結果代碼 16 字 */
+const AB='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',chk=v=>{let c=11;v.forEach((x,i)=>c=(c*33+x+i)%1024);return [c>>5,c&31]};
+const encode=s=>{const m=s.who.reduce((x,i)=>x|1<<i,0),t=a=>[0,1,2].map(i=>a[i]??6),v=[20,s.amt,s.risk*5+s.time,m>>5,m&31,...t(s.twi),...t(s.end),...t(s.pro)];return [...v,...chk(v)].map(x=>AB[x]).join('').match(/.{4}/g).join('-')};
+function decode(t){for(const m of t.toUpperCase().matchAll(/[2-9A-HJ-NP-Z]{4}(?:[-－ ]?[2-9A-HJ-NP-Z]{4}){3}/g)){const v=[...m[0].replace(/[^0-9A-Z]/g,'')].map(c=>AB.indexOf(c)),c=chk(v.slice(0,14));if(v[0]!==20||v[14]!==c[0]||v[15]!==c[1])continue;const b=v[3]<<5|v[4],g=i=>v.slice(i,i+3).filter(x=>x<6),s={amt:v[1],risk:Math.floor(v[2]/5),time:v[2]%5,who:[0,1,2,3,4,5].filter(i=>b>>i&1),twi:g(5),end:g(8),pro:g(11)};if(s.amt<8&&s.risk<5&&s.who.length&&s.twi.length&&s.end.length&&s.pro.length)return s}return null}
+function motive(s){const p={};const add=(a,L,w)=>a.forEach((x,i)=>p[L[x][2]]=(p[L[x][2]]||0)+w[i]);add(s.who,WHO,[1,1,1]);add(s.twi,TWI,[3,2,1]);add(s.end,END,[3.5,2,1]);return Object.entries(p).sort((a,b)=>b[1]-a[1])[0][0]}
+
+/* 大銀幕：人物與場景皆為自行算圖（素材 CC0） */
+const IMG=['base','tw0','tw1','tw2','tw3','tw4','tw5','en0','en1','en2','en3','en4','en5','me','wife','kid','dad','mom','pal','dog'];
+const bg=n=>`<image href="img/${n}.webp" width="320" height="180" preserveAspectRatio="xMidYMid slice"/>`;
+const TONE={base:'brightness(.86)',tw0:'brightness(.74) saturate(.8) hue-rotate(-6deg)',tw1:'brightness(.92) saturate(.82)',tw2:'brightness(.66) saturate(.9)',tw3:'brightness(1) sepia(.18)',tw4:'brightness(.88)',tw5:'brightness(.64) saturate(.85)',en0:'brightness(.96) sepia(.12)',en1:'brightness(1.08)',en2:'brightness(.86) sepia(.1)',en3:'brightness(1.1)',en4:'brightness(1.04) sepia(.14)',en5:'brightness(.92) sepia(.12)'};
+/* 人物圖高 1.4 公尺＝252 單位，畫面切在腰部 */
+const who=(n,x,y=0,k=1)=>`<image href="img/${n}.webp" x="${x-126*k}" y="${y}" width="${252*k}" height="${252*k}"/>`;
+function cast(s,scene){const w=s.who,R=[],Lf=[];if(w.includes(0))R.push('wife');if(w.includes(1))Lf.push('kid');if(w.includes(2)){R.push('mom');Lf.push('dad')}if(w.includes(4))(R.length>Lf.length?Lf:R).push('pal');
+ const at=[];R.forEach((n,i)=>at.push([n,156+i*46]));Lf.forEach((n,i)=>at.push([n,n==='kid'?66:(i?28:64)]));const back=at.filter(a=>'dad mom pal'.includes(a[0])),front=at.filter(a=>a[0]==='wife');
+ return `<g style="filter:${TONE[scene]||'none'}">${back.map(a=>who(a[0],a[1])).join('')}${front.map(a=>who(a[0],a[1])).join('')}${scene==='tw2'?'':who('me',110)}${Lf.includes('kid')?who('kid',66,-2):''}${w.includes(3)?who('dog',156+Math.max(0,R.length-1)*46+(R.length?52:46),-26,1.08):''}</g>`}
+const svg=g=>`<svg viewBox="0 0 320 180" aria-hidden="true"><g class="new">${g}</g></svg>`;
+const scene=s=>s.end.length?'en'+s.end[0]:'base',full=(n,s)=>bg(n)+cast(s,n);
+const reel=n=>{const r=22+n*6;return `${bg('base')}<rect width="320" height="180" fill="#1A0A12" opacity=".72"/><circle cx="160" cy="84" r="${r+4}" fill="#14060A"/>${Array.from({length:n+2},(_,k)=>`<circle cx="160" cy="84" r="${r-k*5>16?r-k*5:16}" fill="none" stroke="${k%2?'#F2B134':'#8A5527'}" stroke-width="2.5"/>`).join('')}<circle cx="160" cy="84" r="17" fill="#CFD8DA"/>${[0,72,144,216,288].map(a=>`<circle cx="160" cy="74" r="3.5" fill="#2A1420" transform="rotate(${a} 160 84)"/>`).join('')}<text x="160" y="170" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="20" fill="#FFF1CF">${AMT[n]}</text>`};
+const grade=k=>['<rect width="320" height="180" fill="#FFD98A" opacity=".18"/>','<g fill="#F2B134"><circle cx="40" cy="30" r="5"/><circle cx="90" cy="18" r="4"/><circle cx="150" cy="34" r="5"/><circle cx="290" cy="20" r="4"/></g>','<path d="M0 172q80-16 160 0t160 0" stroke="#F7E3BE" stroke-width="5" stroke-dasharray="16 10" fill="none"/>','<rect width="320" height="180" fill="#C2492E" opacity=".28"/><path d="M286 0l-22 34h14l-16 30" stroke="#FFF1CF" stroke-width="5" fill="none"/>','<rect width="320" height="180" fill="#0B1238" opacity=".62"/>'+[[20,24],[70,48],[120,16],[190,30],[250,14],[300,52]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="2.4" fill="#fff"/>`).join('')+'<circle cx="282" cy="40" r="17" fill="#E98A6B"/><ellipse cx="282" cy="40" rx="29" ry="6" fill="none" stroke="#F7E3BE" stroke-width="3" transform="rotate(-18 282 40)"/>'][k]||'';
+function shot(){const n=S.step;if(n===2&&S.twi.length)return full('tw'+S.twi.at(-1),S);if(n===3&&S.end.length)return full('en'+S.end.at(-1),S);if(n===4)return reel(S.amt);return full(scene(S),S)+(n>=6?grade(S.risk):'')}
+addEventListener('load',()=>IMG.forEach(n=>{new Image().src=`img/${n}.webp`}));
+const draw=t=>{$('#scr').innerHTML=svg(shot());if(t)$('#sub').innerHTML=`<span>${t}</span>`};
+
+/* 過場 */
+const clapSvg='<svg class="clap" viewBox="0 0 150 120" aria-hidden="true"><rect x="4" y="42" width="142" height="74" rx="6" fill="#FFF6E6"/><path d="M14 66h122M14 88h122M70 66v44" stroke="#2A0D14" stroke-width="3"/><g class="arm"><rect x="4" y="20" width="142" height="20" rx="4" fill="#0E6F70"/><path d="M20 20l-12 20h18l12-20zM56 20L44 40h18l12-20zM92 20L80 40h18l12-20zM128 20l-12 20h18l12-20z" fill="#FFF6E6"/></g></svg>';
+const T={1:['curtain','第一幕','先選你的卡司'],2:['clap','第二幕','劇情，在這裡轉彎'],3:['iris','第三幕','結局，由你來寫'],4:['strip','製片會議','這部片，預算多少？'],5:['count','排檔期','哪一年上映？'],6:['beam','定調','想拍成哪種片？'],7:['curtain','預告片時間','燈暗了，請看銀幕'],8:['count','首映','你的電影，上片了'],9:['strip','散場','把海報帶回去']};
+function pieces(k){const tf=(a,b)=>[{transform:a},{transform:b}];
+ if(k==='curtain')return{h:[0,1].map(i=>`<div class="s" style="top:0;bottom:0;width:51%;${i?'right':'left'}:0;background:repeating-linear-gradient(90deg,#A3203A 0 22px,#74131F 34px,#A3203A 46px);box-shadow:0 0 30px #0008;border-${i?'left':'right'}:8px solid #F2B134"></div>`),a:[tf('translateX(-104%)','none'),tf('translateX(104%)','none')],b:[tf('none','translateX(-104%)'),tf('none','translateX(104%)')]};
+ if(k==='clap')return{x:clapSvg,h:[0,1].map(i=>`<div class="s" style="left:0;right:0;height:50.5%;${i?'bottom':'top'}:0;background:#2A0D14"></div>`),a:[tf('translateY(-101%)','none'),tf('translateY(101%)','none')],b:[tf('none','translateY(-101%)'),tf('none','translateY(101%)')]};
+ if(k==='iris')return{h:['<div class="s" style="inset:0;background:radial-gradient(circle at 50% 50%,transparent var(--r),#14060A calc(var(--r) + .3%))"></div>'],a:[[{'--r':'100%'},{'--r':'-1%'}]],b:[[{'--r':'-1%'},{'--r':'100%'}]]};
+ if(k==='strip'){return{h:[0,1,2].map(i=>`<div class="s" style="left:-2%;width:104%;top:${i*33.4-.3}%;height:34%;background:#14060A"><div style="position:absolute;inset:18% 0;background:repeating-linear-gradient(90deg,${['#0E6F70','#A3203A','#A8700B'][i]} 0 180px,#14060A 180px 196px)"></div><div style="position:absolute;left:0;right:0;top:5%;height:8%;background:repeating-linear-gradient(90deg,#FFF1CF 0 14px,transparent 14px 32px)"></div><div style="position:absolute;left:0;right:0;bottom:5%;height:8%;background:repeating-linear-gradient(90deg,#FFF1CF 0 14px,transparent 14px 32px)"></div></div>`),a:[0,1,2].map(i=>tf(`translateX(${i%2?104:-104}%)`,'none')),b:[0,1,2].map(i=>tf('none',`translateX(${i%2?-104:104}%)`))}}
+ if(k==='count')return{num:1,h:['<div class="s" style="inset:0;background:#3A2A2C"></div>'],a:[[{opacity:0},{opacity:1}]],b:[[{opacity:1},{opacity:0}]]};
+ return{dark:1,h:['<div class="s" style="left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax;border-radius:50%;background:#FFE9AE"></div>'],a:[tf('scale(0)','scale(1)')],b:[[{opacity:1},{opacity:0}]]}}
+async function trans(n,swap){if(calm()||!T[n]||!document.body.animate)return swap();busy=true;
+ const [k,a,b]=T[n],q=pieces(k),x=document.createElement('div');x.id='tx';x.setAttribute('aria-hidden','true');x.innerHTML=q.h.join('')+`<div class="cap" style="${q.dark?'color:#5E0F1D':''}">${q.x||''}${q.num?'<div class="dial"><div class="num">3</div></div>':''}<div class="pl p-${k}"><strong>${a}</strong><span>${b}</span></div></div>`;document.body.append(x);
+ const el=[...x.querySelectorAll('.s')],cp=x.querySelector('.cap');let skip;const tap=new Promise(r=>skip=r);x.addEventListener('click',()=>skip());
+ const play=(ps,ms)=>{const as=el.map((e,i)=>e.animate(ps[i],{duration:ms,delay:i*50,easing:'cubic-bezier(.6,0,.25,1)',fill:'both'}));return Promise.race([Promise.all(as.map(z=>z.finished)),nap(ms+el.length*50+250)])};
+ try{const c=play(q.a,q.num?200:480);cp.animate([{opacity:0},{opacity:1}],{duration:240,delay:q.num?60:300,fill:'both'});await c;swap();
+  if(q.num){const u=x.querySelector('.num');for(const v of[3,2,1]){u.textContent=v;if(await Promise.race([nap(330),tap.then(()=>1)]))break}}else await Promise.race([nap(850),tap]);
+  cp.animate([{opacity:1},{opacity:0}],{duration:160,fill:'both'});await play(q.b,480)}finally{x.remove();busy=false}}
+
+/* 畫面 */
+const F={1:['who',WHO],2:['twi',TWI],3:['end',END],7:['pro',PRO]};
+const wrap=(h,p,sub,body,next,cls='')=>`<div class="set ${cls}"><div class="screen"><div id="scr" role="img" aria-label="大銀幕畫面，隨你的選擇改變"></div><div class="sub" id="sub" aria-live="polite"><span>${sub}</span></div></div><div class="stack"><div class="ask"><h1 tabindex="-1">${h}</h1><p>${p}</p></div>${body}${next?`<div class="go"><button class="btn" id="next">${next}</button></div>`:''}</div></div>`;
+const multi=(k,L)=>`<div class="opts">${L.map((x,i)=>`<button class="opt" data-k="${k}" data-i="${i}"><span>${x[0]}</span><b></b></button>`).join('')}</div>`;
+const names=(a,L)=>a.map(i=>L[i][0]).join('、'),stars=s=>['你',...s.who.filter(i=>i<5).map(i=>WHO[i][0])].join('、'),tag=i=>`<span class="tg">${PRO[i][3]}</span>`,risky=s=>s.pro.filter(i=>i===3||i===4);
+function thoughts(s){const o=[],k=risky(s);if(s.risk===0&&k.length)o.push(`你想要「一點都不能少」，而${names(k,PRO)}可能虧損，兩邊要先對一對。`);if(s.time===0&&k.length)o.push('1 年內要用的錢，遇到市場下跌時可能等不到回來。');if(s.time===0&&s.pro.includes(2))o.push('1 年內要用的錢放儲蓄險，提早解約拿回的可能變少。');
+ if(s.twi.includes(0)&&!s.pro.includes(0))o.push('你想改寫「突然病倒」，可以先查查手上的保單有沒有醫療保障。');if(s.twi.includes(2)&&!s.pro.includes(1))o.push('你想到了家人以後的日子，可以先算算他們需要多少時間調整。');if(s.twi.includes(5)&&!s.pro.includes(5))o.push('你擔心急用錢，別忘了留一筆隨時能拿的現金。');if(!o.length)o.push('你在意的劇情，和想看的預告片，方向滿一致的。');return o.slice(0,3)}
+const num=(a,L)=>a.map((x,i)=>`${i+1}. ${L[x][0]}`).join('、');
+const message=s=>`我導演了一部《${FILM[s.end[0]]}》
+主演：我${s.who.filter(i=>i<5).map(i=>'、'+WHO[i][0]).join('')}
+想改寫的劇情：${num(s.twi,TWI)}
+想看到的結局：${num(s.end,END)}
+這筆錢大約：${AMT[s.amt]}
+多久會用到：${TIME[s.time][0]}
+帳面變少時：${RISK[s.risk][0]}
+想先看的預告片：${num(s.pro,PRO)}
+推動我的力量：${motive(s)}
+結果代碼：${encode(s)}`;
+const V=[
+()=>`<div class="lobby"><div class="marq">${svg(full('en0',{who:[0,1,3]}))}<p class="serif">今晚上映</p></div><div class="stack"><h1 tabindex="-1">下一個十年，<wbr>你想怎麼演？</h1><p>你是主角，也是導演。選卡司、改劇情、寫結局，最後帶走一張你的電影海報。</p><div class="row"><button class="btn" id="begin">撕票入場</button>${saved?'<button class="btn line" id="resume">接著上次拍</button>':''}</div><ul class="facts"><li>${ic('check')}約 2 分鐘，不用填姓名或電話</li><li>${ic('check')}由你的保險顧問提供；要不要把結果傳給他，由你決定</li><li>${ic('check')}作答只留在這台裝置</li></ul></div></div>`,
+()=>wrap('誰會一直在你的電影裡？','最多選三位，他們會走進銀幕。','這部電影，從你開始。',multi('who',WHO),'卡司到齊'),
+()=>wrap('哪段劇情，<wbr>你最想提前改寫？','最多三段，先點最在意的。','每部好電影，都有轉折。',multi('twi',TWI),'改好了'),
+()=>wrap('片尾，<wbr>你想看到哪個畫面？','最多三個，第一個會變成片名。','燈亮之前，留給自己一個好結局。',multi('end',END),'就這樣收尾'),
+()=>wrap('這部片，<wbr>你想準備多少預算？','左右拉一拉，抓個大概就好。','預算不用很大，用對地方就好看。',`<input type="range" id="amt" min="0" max="7" value="${S.amt}" aria-label="金額範圍" aria-valuetext="${AMT[S.amt]}">`,'預算過關'),
+()=>wrap('這筆錢，<wbr>大概多久會用到？','片子越長，錢可以放越久。','有些故事很短，有些要演很久。',`<div class="opts rows ${S.time>=0?'chosen':''}">${TIME.map((x,i)=>`<button class="opt" data-k="time" data-i="${i}" aria-pressed="${S.time===i}"><span>${x[0]}<small>${x[1]}</small></span><span class="strip" style="width:${[16,28,42,60,8][i]}%"></span></button>`).join('')}</div>`,S.time>=0?'就這個檔期':''),
+()=>wrap('如果一年後帳面變少，<wbr>你能看到哪一種？','起伏越大的片，心臟要越大顆。','同一個故事，可以拍得很平靜，也可以很刺激。',`<div class="opts rows ${S.risk>=0?'chosen':''}">${RISK.map((x,i)=>`<button class="opt" data-k="risk" data-i="${i}" aria-pressed="${S.risk===i}"><span>${x[1]}<small>${x[0]}</small></span></button>`).join('')}</div>`,S.risk>=0?'就拍這種':''),
+()=>wrap('你想先看<wbr>哪支預告片？','最多三支。每支都有好看的地方，也有要先知道的事。','選你想多了解的，不是現在就要決定。',`<div class="opts">${PRO.map((x,i)=>`<button class="opt" data-k="pro" data-i="${i}"><span>${x[0]}</span><i>${x[1]}</i><small>${x[2]}</small><b></b></button>`).join('')}</div>`,'看首映','trail'),
+()=>{const m=motive(S);return `<div class="prem"><div class="poster"><div class="art">${svg(full(scene(S),S))}<h1 tabindex="-1">${FILM[S.end[0]]}</h1><p class="tl">${END[S.end[0]][1]}</p><p class="cr">主演　${stars(S)}<br>導演　你<br>${RISK[S.risk][1]}・${TIME[S.time][1]}・預算 ${AMT[S.amt]}</p></div></div><div class="stack"><div class="paper stack"><h2>推動你的力量：${m}</h2><p>${MOT[m]}</p><p class="small">你最想改寫的是「${TWI[S.twi[0]][0]}」。${TWI[S.twi[0]][1]}</p></div><div class="paper stack"><h2>你想先看的預告片</h2><ol class="think">${S.pro.map(i=>`<li>${PRO[i][0]}${tag(i)}<br><span class="small">${PRO[i][2]}</span></li>`).join('')}</ol></div><div class="paper stack"><h2>散場前想一想</h2><ul class="think">${thoughts(S).map(x=>`<li>${x}</li>`).join('')}</ul></div><p class="lead small">這是幫你整理想法的小遊戲，不是投資或保險建議，也不能代替正式的需求與風險評估。</p><div class="row"><button class="btn" id="next">看看要傳什麼給顧問</button><button class="btn line" id="again">重拍一次</button></div></div></div>`},
+()=>`<div class="narrow stack"><h1 tabindex="-1">要把這部電影，<wbr>傳給你的保險顧問嗎？</h1><div class="paper stack"><p>下面就是會傳出去的全部內容。</p><pre class="msg" id="msg">${message(S)}</pre><p class="small">結果代碼就是上面這些作答，沒有其他資料。顧問會用它看到整理好的摘要，方便之後跟你討論。</p><label class="ck"><input type="checkbox" id="ok">我同意把這些內容傳給我的保險顧問</label><div class="row"><a class="btn" id="line" aria-disabled="true" role="link">${ic('send')}打開 LINE，選顧問傳送</a><button class="btn line" id="copy" disabled>${ic('copy')}複製文字</button></div><p class="small" id="copied" role="status"></p></div><div><button class="btn line" id="again">先不傳，重拍一次</button></div></div>`];
+function sync(){const f=F[S.step];if(!f)return;const a=S[f[0]];$$(`[data-k=${f[0]}]`).forEach((b,i)=>{const k=a.indexOf(i);b.setAttribute('aria-pressed',k>=0);b.querySelector('b').textContent=k<0?'':f[0]==='who'?'✓':k+1});$('#next').disabled=!a.length}
+function render(focus=true){const n=S.step;$('#app').innerHTML=`<div class="in">${V[n]()}</div>`;$('#top').hidden=n===0;$('#bar').innerHTML=[1,2,3,4,5,6,7].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('');$('#bar').setAttribute('aria-valuenow',Math.min(n,7));if($('#scr'))draw();sync();if(focus){scrollTo(0,0);$('h1').focus({preventScroll:true})}if(n)save()}
+function go(d){if(busy)return;const m=S.step+d,f=()=>{S.step=m;render()};d>0?trans(m,f):f()}
+function restart(){S=fresh();saved=null;try{localStorage.removeItem(KEY)}catch(e){}render()}
+/* 業務員頁 */
+const TALK={愛:'他先想到的是別人。從「家人的日常怎麼維持」聊起，會比從商品聊起自然。',責任:'他重視說到做到。從「哪些責任還有幾年」聊起，例如房貸、學費、爸媽的照顧。',安全感:'他想先把底顧好。先一起盤點現有保單和緊急預備金，再談其他。',骨氣:'他不想麻煩別人。從「以後想怎麼自己作主」聊起，把選擇權留給他。',享受:'他重視生活品質。從「想過什麼樣的日子」聊起，再回推要準備多少。',成長:'他願意等待。說明成長的同時，把費用、波動和可能虧損一起講清楚。'};
+function asks(s){const o=[],k=risky(s);if(s.risk===0&&k.length)o.push(`你希望帳面一點都不能少，又想了解${names(k,PRO)}。這兩件事哪個比較重要？`);if(s.time===0)o.push('這筆錢 1 年內會用在哪裡？要先留多少現金才安心？');o.push(['你最擔心的是醫療費用，還是不能工作的那段時間？','如果收入停三個月，家裡哪一筆支出最不能停？','如果少了你的收入，家人需要多久才能調整過來？','你理想的退休生活，一個月大概需要多少錢？','這筆錢最長可以放幾年不動？','上一次臨時要用一筆錢，是什麼情況？'][s.twi[0]],`片尾你選了「${END[s.end[0]][0]}」，那個畫面大概是幾年後？`,'手上現有的保單，上次整理是什麼時候？');return o.slice(0,3)}
+const report=(s,demo)=>{const m=motive(s),hard=s.pro.includes(3)&&(s.risk===0||s.time===0);return `<div class="two in"><div class="stack"><div class="paper stack"><h2>${demo?'範例客人':'客人'}的電影《${FILM[s.end[0]]}》</h2><dl><dt>主演</dt><dd>${names(s.who,WHO)}</dd><dt>想改寫</dt><dd>${num(s.twi,TWI)}</dd><dt>想要結局</dt><dd>${num(s.end,END)}</dd><dt>金額</dt><dd>${AMT[s.amt]}</dd><dt>多久會用到</dt><dd>${TIME[s.time][0]}</dd><dt>帳面變少</dt><dd>${RISK[s.risk][0]}</dd></dl></div><div class="paper stack"><h2>想先了解</h2><ol class="think">${s.pro.map(i=>`<li>${PRO[i][0]}${tag(i)}</li>`).join('')}</ol></div></div><div class="stack">${hard?'<p class="flag">先確認適合度：客人不能接受虧損，或 1 年內會用到這筆錢，卻想了解投資型保單。</p>':''}<div class="paper stack"><h2>可能的動機：${m}</h2><p>${TALK[m]}</p></div><div class="paper stack"><h2>面談可以問</h2><ol class="think">${asks(s).map(q=>`<li>${q}</li>`).join('')}</ol><p class="small">動機是用遊戲選項推算的，只供聊天參考，不能代替公司正式的需求分析與適合度評估。</p></div></div></div>`};
+const DEMO={who:[0,1],twi:[2,0,4],end:[0,2],amt:4,time:2,risk:1,pro:[1,3,0]};
+function agent(){$('#top').hidden=true;$('#app').innerHTML=`<div class="stack in" style="padding-top:12px"><div><h1 tabindex="-1">貼上客人的 LINE 訊息</h1><p class="lead">整段貼上，會自動找出結果代碼。內容只在這個畫面處理，不會上傳。</p></div><div class="paper stack"><textarea id="paste" aria-label="客人的訊息或結果代碼" placeholder="結果代碼：XXXX-XXXX-XXXX-XXXX"></textarea><div class="row"><button class="btn" id="read">看客人摘要</button><button class="btn line" id="demo">看範例</button></div><p id="err" role="status"></p></div><div id="rep"></div><div class="row"><button class="btn line" id="leave">回客人頁</button><a class="txt" href="https://portaly.cc/rcj811/support" target="_blank" rel="noopener">贊助這個網站</a></div></div>`;scrollTo(0,0);$('h1').focus({preventScroll:true})}
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t||busy)return;const k=t.dataset.k,i=+t.dataset.i;
+ if(k==='time'||k==='risk'){S[k]=i;save();$$(`[data-k=${k}]`).forEach(b=>b.setAttribute('aria-pressed',b===t));t.parentElement.classList.add('chosen');draw((k==='time'?TIME:RISK)[i][2]);beep();busy=true;setTimeout(()=>{busy=false;go(1)},1300);return}
+ if(k){const a=S[k],L=F[S.step][1],j=a.indexOf(i);if(j>=0)a.splice(j,1);else if(k==='who'&&(i===5||a.includes(5)))S.who=[i];else{if(a.length>2)a.pop();a.push(i)}const z=S[k];draw(j>=0?(z.length?L[z.at(-1)][1]:'再挑挑看，不急。'):L[i][1]);sync();save();beep();return}
+ switch(t.id){case'begin':S=fresh();go(1);break;case'resume':S=saved;render();break;case'next':go(1);break;case'back':go(-1);break;case'again':restart();break;
+ case'line':if(t.getAttribute('aria-disabled')==='true'){e.preventDefault();$('#copied').textContent='請先勾選同意。'}break;
+ case'copy':{const say=m=>$('#copied').textContent=m,sel=()=>{getSelection().selectAllChildren($('#msg'));say('文字已選取，請長按複製。')};try{navigator.clipboard.writeText($('#msg').textContent).then(()=>say('已複製，到 LINE 貼給顧問就可以了。'),sel)}catch(x){sel()}break}
+ case'snd':sound=!sound;snd();beep();break;case'mot':still=!still;document.body.classList.toggle('still',still);t.textContent=still?'開啟動畫':'關閉動畫';break;
+ case'leave':history.replaceState(null,'',location.pathname);render();break;case'demo':$('#err').textContent='下面是範例資料，不是真的客人。';$('#rep').innerHTML=report(DEMO,true);break;
+ case'read':{const s=decode($('#paste').value);$('#err').textContent=s?'':'找不到正確的結果代碼，請確認整段訊息都有貼上。';$('#rep').innerHTML=s?report(s):'';if(s)$('#rep').scrollIntoView({behavior:calm()?'auto':'smooth'})}}});
+document.addEventListener('input',e=>{if(e.target.id==='amt'){S.amt=+e.target.value;$('#scr').innerHTML=svg(reel(S.amt)).replace('class="new"','');e.target.setAttribute('aria-valuetext',AMT[S.amt]);beep();save()}});
+document.addEventListener('change',e=>{if(e.target.id==='ok'){const ok=e.target.checked,l=$('#line');l.setAttribute('aria-disabled',!ok);if(ok){l.href='https://line.me/R/share?text='+encodeURIComponent($('#msg').textContent);l.target='_blank';l.rel='noopener'}else l.removeAttribute('href');$('#copy').disabled=!ok;$('#copied').textContent=''}});
+function snd(){const b=$('#snd');b.innerHTML=ic(sound?'volume-2':'volume-x');b.setAttribute('aria-pressed',sound)}
+$('#back').innerHTML=ic('arrow-left');snd();const route=()=>location.hash==='#agent'?agent():render(false);addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
